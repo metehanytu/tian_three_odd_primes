@@ -1,0 +1,1424 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,
+  urlcolor=blue!60!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{hypothesis}{Hypothesis $\mathcal{H}(s)$}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+
+\title[Tian's conjecture for three odd primes]%
+  {Tian's conjecture for three odd primes:\\ unconditional reductions and
+  a proof under an explicit abc conjecture}
+
+\author{Metehan Turan}
+\address{Department of Mathematical Engineering, Y{\i}ld{\i}z Technical
+  University, Istanbul, Turkey}
+\email{metehan.turan@yildiz.edu.tr}
+
+\date{18 December 2026}
+
+\subjclass[2020]{Primary 11D61; Secondary 11A07}
+\keywords{Exponential Diophantine equations, binomial coefficients,
+  triangular numbers, Tian's conjecture, lifting the exponent lemma,
+  abc conjecture, Fermat numbers}
+
+\begin{document}
+
+\begin{abstract}\sloppy
+Tian conjectured that, for distinct primes $p_1,\dots,p_m$, the equation
+$\binom{n+1}{2}=p_1^{\alpha_1}\cdots p_m^{\alpha_m}$ has at most $m$
+solutions in positive integers. The conjecture is known for $m\le 2$ and for
+$m=3$ when one of the primes is $2$. We consider the case of three odd primes.
+The problem reduces to twelve equations of the forms $s^e=2t^fw^g\pm1$ and
+$t^fw^g=2s^e\pm1$. Seven of the ten assertions needed to obtain the desired
+bound are proved, leaving three explicit conditions. Independently, using
+Pell equations and Carmichael's primitive divisor theorem, we show that for
+any fixed set of $m$ odd primes, distinct solutions have distinct parity
+vectors of exponents. This gives the unconditional bound $2^m$. We further
+prove uniqueness in each square class for $t^fw^g=2s^e-1$ and uniqueness for
+$t^fw^g=2s^e+1$ if either $t$ or $w$ is a quadratic non-residue modulo $s$.
+If $s^e=2t^fw^g-1$ and $t^{f'}w^{g'}=2s^{e'}-1$ are both solvable, then
+$tw\mid2^{2^k}+1$ and
+$s\equiv\pm1\pmod{2^k}$ for some $k\ge5$. Finally, Tian's conjecture for
+three odd primes follows from the explicit $abc$ bound
+$c<\operatorname{rad}(abc)^2$, itself a consequence of Baker's explicit
+$abc$ conjecture.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Zeng, Pintér, Fu and Tian~\cite{ZPFT} proposed the following conjecture.
+
+\begin{conjecture}[Tian]\label{conj:tian}
+Let $p_1, \dots, p_m$ be distinct primes. Then the equation
+\[
+  \binom{n+1}{2} = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_m^{\alpha_m}
+\]
+has at most $m$ solutions in positive integers $n, \alpha_1, \dots, \alpha_m$.
+\end{conjecture}
+
+The case $m = 1$ was proved in~\cite{ZPFT}, the case $m = 2$
+in~\cite{Tu}, and the case $m = 3$ with $2$ among the primes in~\cite{Tu3}.
+In this paper we study the last remaining case of $m = 3$, namely
+\begin{equation}\label{eq:main}
+  \binom{n+1}{2} = p^a q^b r^c, \qquad p, q, r \ \text{distinct odd primes},
+  \quad a, b, c \ge 1 .
+\end{equation}
+The bound three would be sharp. For $\{p, q, r\} = \{3, 5, 7\}$ we have
+\[
+  \binom{15}{2} = 3 \cdot 5 \cdot 7, \qquad
+  \binom{126}{2} = 3^2 \cdot 5^3 \cdot 7, \qquad
+  \binom{4375}{2} = 3^7 \cdot 5^4 \cdot 7 .
+\]
+
+\medskip
+\noindent\textbf{The twelve equations.} Since $\gcd(n,n+1)=1$ and each factor
+contains an odd prime, precisely one of the two factors contains a single
+odd prime $s$, which we call the \emph{lone prime}. Writing $t,w$ for the other
+primes gives four possibilities:
+\[
+\begin{array}{lll}
+  (\mathrm{P}^+_s)\quad s^e = 2N + 1, & \qquad &
+  (\mathrm{P}^-_s)\quad s^e = 2N - 1, \\[2pt]
+  (\mathrm{H}^+_s)\quad N = 2s^e + 1, & &
+  (\mathrm{H}^-_s)\quad N = 2s^e - 1,
+\end{array}
+\qquad N = t^f w^g ,
+\]
+where $e,f,g\ge1$. The lone prime can be chosen in three ways, yielding twelve
+equations. For the example above, the equations are $\mathrm{H}^+_7$,
+$\mathrm{P}^-_5$ and $\mathrm{H}^+_3$, respectively.
+
+For the bound three, it suffices to show that each $s$ is the lone prime of
+at most one solution.
+For fixed $s$, this requires uniqueness for each of the four equations and
+mutual exclusion for each of the six pairs. The following theorem establishes
+seven of these ten assertions.
+
+\begin{theorem}\label{thm:A}
+Let $s, t, w$ be distinct odd primes. Then
+\begin{enumerate}
+  \item[(a)] each of $\mathrm{P}^+_s$ and $\mathrm{P}^-_s$ has at most one
+  solution, and they do not both hold;
+  \item[(b)] if $\mathrm{P}^+_s$ holds, then neither $\mathrm{H}^+_s$ nor
+  $\mathrm{H}^-_s$ holds;
+  \item[(c)] $\mathrm{H}^+_s$ and $\mathrm{H}^-_s$ do not both hold;
+  \item[(d)] $\mathrm{P}^-_s$ and $\mathrm{H}^+_s$ do not both hold.
+\end{enumerate}
+\end{theorem}
+
+The three remaining statements form the following hypothesis.
+
+\begin{hypothesis}
+For the distinct odd primes $s, t, w$,
+\begin{enumerate}
+  \item[(H1)] $\mathrm{H}^+_s$ has at most one solution;
+  \item[(H2)] $\mathrm{H}^-_s$ has at most one solution;
+  \item[(H3)] $\mathrm{P}^-_s$ and $\mathrm{H}^-_s$ do not both hold.
+\end{enumerate}
+\end{hypothesis}
+
+\begin{theorem}\label{thm:B}
+Let $p, q, r$ be distinct odd primes. If $\mathcal{H}(s)$ holds for each
+$s \in \{p, q, r\}$ (with $\{t, w\}$ the other two primes), then
+equation~\eqref{eq:main} has at most three solutions.
+\end{theorem}
+
+The remaining assertions are not settled by the congruence arguments used
+for Theorem~\ref{thm:A}. In the two-prime case, for instance,
+$3^2=2\cdot5-1$ and $5=2\cdot3-1$ hold simultaneously. Thus (H3) must
+exploit the presence of two distinct prime factors in $N$.
+
+For arbitrary $m$, we call $(\alpha_1\bmod2,\dots,\alpha_m\bmod2)$ the
+\emph{parity pattern} of a solution.
+
+\begin{theorem}\label{thm:C}
+Let $p_1, \dots, p_m$ be distinct odd primes. Then two different solutions of
+\[
+  \binom{n+1}{2} = p_1^{\alpha_1} \cdots p_m^{\alpha_m}, \qquad
+  \alpha_1, \dots, \alpha_m \ge 1,
+\]
+have different parity patterns. In particular the equation has at most $2^m$
+solutions, and equation~\eqref{eq:main} has at most eight solutions.
+\end{theorem}
+
+For two odd primes, this recovers the bound in~\cite{ZPFT}. The proof in
+Section~\ref{sec:C} follows the Pell equation approach of Størmer and
+Lehmer~\cite{Leh}. The additional observation is that the parity pattern
+specifies which primes must divide the second coordinate of the Pell
+solution. Carmichael's theorem~\cite{Car} then determines its index.
+For related results on Pell solutions whose second coordinate has few prime
+factors outside $D$, see~\cite{YLT}.
+
+For $N=t^fw^g$, its \emph{square class} is the squarefree integer
+$t^{f\bmod2}w^{g\bmod2}\in\{1,t,w,tw\}$. The following theorem gives
+further unconditional restrictions on (H1)--(H3).
+
+\begin{theorem}\label{thm:D}
+Let $s, t, w$ be distinct odd primes.
+\begin{enumerate}
+  \item[(a)] Two solutions of $\mathrm{H}^-_s$ whose numbers $N$ lie in the
+  same square class are equal. In particular $\mathrm{H}^-_s$ has at most four
+  solutions.
+  \item[(b)] If $\leg{t}{s} = -1$ or $\leg{w}{s} = -1$, then (H1) holds.
+  \item[(c)] If $s \equiv 3 \pmod 4$ and $t$ or $w$ is $\equiv 3 \pmod 4$, then
+  (H2) holds.
+  \item[(d)] Suppose that $\mathrm{P}^-_s$ and $\mathrm{H}^-_s$ both hold, with
+  $s^{e_0} + 1 = 2t^a w^b$ and $t^c w^d + 1 = 2s^{e_2}$. Then there are integers
+  $k \ge 5$ and $v \ge 0$ such that
+  \[
+    e_0 = 2^{k+v}, \quad 2^v \parallel e_2, \quad
+    tw \mid 2^{2^k} + 1, \quad s \equiv \pm 1 \pmod{2^k}, \quad
+    t \equiv w \equiv 1 \pmod{2^{k+v+1}} .
+  \]
+  In particular (H3) holds if $s \not\equiv \pm 1 \pmod{32}$.
+\end{enumerate}
+\end{theorem}
+
+Part (a) can also be deduced from a theorem of Bugeaud and
+Shorey~\cite{BuS} (see also~\cite[Theorem~2.3]{LS}), which states that
+$D_1x^2+D_2=2p^n$ has at most one solution apart from explicit exceptions;
+with $D_1=D$, $D_2=1$, $p=s$ the exceptions do not arise for $N$ with two
+prime factors. We give a self-contained elementary proof.
+Parts (a) and (d) use the Størmer--Ljunggren theorem, while (d) also uses a
+result of Bennett and Levin~\cite{BL} on the Nagell--Ljunggren equation.
+The main step in (a) is Proposition~\ref{prop:flip}, which determines the
+$2$-adic valuation of $e$ within a fixed square class for $\mathrm{H}^-_s$
+when $D\ge3$. Part (d) confines the remaining case of (H3) to prime factors
+of a common Fermat number.
+
+Our final result is conditional on an explicit form of the $abc$ conjecture.
+Write $\operatorname{rad}(m)$ for the product of the distinct primes dividing $m$.
+
+\begin{theorem}\label{thm:E}
+Suppose that every triple of coprime positive integers $a, b$ with $a + b = c$
+satisfies
+\begin{equation}\label{eq:abc2}
+  c < \operatorname{rad}(abc)^2 .
+\end{equation}
+Then for any distinct odd primes $p, q, r$, equation~\eqref{eq:main} has at
+most three solutions.
+\end{theorem}
+
+The inequality~\eqref{eq:abc2} is the $abc$ bound with $\varepsilon=1$ and
+constant $1$ (see~\cite{GT}). Laishram and Shorey~\cite{LSh} showed that
+Baker's explicit $abc$ conjecture~\cite{Bak} implies the stronger inequality
+$c<\operatorname{rad}(abc)^{7/4}$. In fact, we only need~\eqref{eq:abc2} for
+the triples specified in Section~\ref{sec:abc}.
+
+The unconditional cases still open are discussed in Section~\ref{sec:hard};
+Section~\ref{sec:comp} records the numerical checks.
+
+\medskip
+\noindent\textbf{Notation.} Throughout, $s,t,w$ are distinct odd primes,
+$T=\{t,w\}$ and $N=t^fw^g$ with $f,g\ge1$. We write $\ord_x(y)$ for the
+multiplicative order of $y$ modulo $x$, $\leg{y}{x}$ for the Legendre symbol,
+and $\chi(M)=(-1)^{(M-1)/2}$ for odd $M$. For $x\in T$, put
+$\varepsilon_x=\leg{s}{x}$.
+
+\section{The reduction}\label{sec:red}
+
+\begin{lemma}\label{lem:red}
+Every solution of~\eqref{eq:main} satisfies, for exactly one choice of the lone
+prime $s \in \{p, q, r\}$, exactly one of the equations
+$\mathrm{P}^\pm_s$, $\mathrm{H}^\pm_s$, and different solutions give different
+triples $(s, \text{equation}, e)$.
+\end{lemma}
+
+\begin{proof}
+Since $n(n+1)=2p^aq^br^c\ge210$, both $n$ and $n+1$ exceed $2$.
+Coprimality forces each of the three odd prime powers into exactly one
+factor, and each factor contains at least one of them. Thus the allocation
+is uniquely of the form $\{n,n+1\}=\{s^e,2N\}$ or $\{2s^e,N\}$.
+Their difference is $1$, giving the four stated equations. In each case
+$(s,\text{equation},e)$ determines $n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}, assuming Theorem~\ref{thm:A}]
+By Theorem~\ref{thm:A}(a), (H1) and (H2), each of the four equations has
+at most one solution. Theorem~\ref{thm:A}(a)--(d) and (H3) exclude
+all six pairs. Hence each $s\in\{p,q,r\}$ occurs in at most one solution,
+and Lemma~\ref{lem:red} gives the bound.
+\end{proof}
+
+\section{The exponents}\label{sec:exp}
+
+As in~\cite{Tu, Tu3}, the main tool is the lifting the exponent lemma.
+
+\begin{lemma}[LTE, see~\cite{Manea}]\label{lem:lte}
+Let $x$ be an odd prime and let $X \ne Y$ be integers with $x \mid X - Y$ and
+$x \nmid X$. Then $v_x(X^k - Y^k) = v_x(X - Y) + v_x(k)$ for every $k \ge 1$.
+\end{lemma}
+
+The argument of~\cite[Lemma~5.2]{Tu} extends to $\mathrm{P}^\pm_s$ by
+using the least common multiple of the orders modulo $t$ and $w$.
+
+\begin{lemma}\label{lem:P}
+\begin{enumerate}
+  \item[(i)] If $\mathrm{P}^+_s$ holds with exponent $e$, then $s \equiv 3
+  \pmod 4$, the orders $\ord_t(s)$ and $\ord_w(s)$ are odd, and
+  \[
+    e = \lcm(\ord_t(s), \ord_w(s)) .
+  \]
+  \item[(ii)] If $\mathrm{P}^-_s$ holds with exponent $e$, then $\ord_t(s)$ and
+  $\ord_w(s)$ are even, have the same $2$-adic valuation, and
+  \[
+    e = \tfrac12 \lcm(\ord_t(s), \ord_w(s)) .
+  \]
+  If moreover $e$ is odd, then $s \equiv 1 \pmod 4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $v_2(s^e-1)=1$, the exponent $e$ is odd and $s\equiv3\pmod4$.
+Both $\ord_t(s)$ and $\ord_w(s)$ divide $e$. Put
+$L=\lcm(\ord_t(s),\ord_w(s))$, $R=s^L$ and $k=e/L$. As $R-1\mid2N$
+and $tw\mid R-1$, we have $R-1=2t^\alpha w^\beta$ with $\alpha,\beta\ge1$.
+By LTE,
+\[
+  1 + R + \dots + R^{k-1} = \frac{R^k - 1}{R - 1} = t^{v_t(k)} w^{v_w(k)}
+  \le k .
+\]
+For $k>1$ the sum on the left exceeds $k$, so $k=1$.
+
+(ii) Write $e=2^jm$ with $m$ odd. From $s^e\equiv-1\pmod x$ for $x\in T$
+we obtain $v_2(\ord_x(s))=j+1$. Put
+$d=\tfrac12\lcm(\ord_t(s),\ord_w(s))$, $k=e/d$ and $R=s^d$. Then $k$ is
+odd, $s^d\equiv-1\pmod x$ for both $x\in T$, and
+$R+1=2t^\alpha w^\beta\mid R^k+1=2N$. Again by LTE,
+\[
+  R^{k-1} - R^{k-2} + \dots + 1 = \frac{R^k + 1}{R + 1}
+  = t^{v_t(k)} w^{v_w(k)} \le k .
+\]
+For $k\ge3$ the left side is at least $(R-1)R^{k-2}+1>k$, hence $k=1$.
+If $e$ is odd, then
+$v_2(s+1)=v_2(s^e+1)=1$, giving $s\equiv1\pmod4$.
+\end{proof}
+
+For $\mathrm{H}^\pm_s$ the same argument applies to the common power of
+$t$ and $w$.
+
+\begin{lemma}\label{lem:H}
+Let $h = \gcd(f, g)$.
+\begin{enumerate}
+  \item[(i)] If $\mathrm{H}^+_s$ holds, then $h = 1$.
+  \item[(ii)] If $\mathrm{H}^-_s$ holds, then $h$ is a power of $2$, and
+  $h = \frac12 \ord_s(t^{f/h} w^{g/h})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $N=\rho^h$ with $\rho=t^{f/h}w^{g/h}\ge15$. In (i),
+$\rho^h-1=2s^e$, so~\cite[Lemma~5.2(i)]{Tu} gives $h=1$ (the exceptional
+case $\rho=3$ is excluded). In (ii), $\rho^h+1=2s^e$ and
+\cite[Lemma~5.2(ii)]{Tu} implies that $h$ is a power of $2$. The congruence
+$\rho^h\equiv-1\pmod s$ then gives $\ord_s(\rho)=2h$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:A}}\label{sec:A}
+
+Part (a) follows from Lemma~\ref{lem:P}: the exponent is determined in each
+case, and the required orders have opposite parity. The remaining parts
+follow from quadratic reciprocity.
+
+\begin{lemma}\label{lem:K}
+\begin{enumerate}
+  \item[(i)] If $\leg{x}{s} = \chi(x)$ for both $x \in T$, then
+  $\mathrm{H}^+_s$ does not hold, and if moreover $s \equiv 3 \pmod 4$, then
+  $\mathrm{H}^-_s$ does not hold either.
+  \item[(ii)] If $t \equiv w \equiv 1 \pmod 4$, then $\mathrm{H}^+_s$ does not
+  hold.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Multiplicativity gives $\leg{N}{s}=\chi(N)$. For $\mathrm{H}^+_s$,
+$N\equiv1\pmod s$ and $N\equiv3\pmod4$, a contradiction. For
+$\mathrm{H}^-_s$, the same identity gives $\chi(s)=\chi(N)=1$.
+
+(ii) Here $N\equiv1\pmod4$, whereas $\mathrm{H}^+_s$ requires $N\equiv3\pmod4$.
+\end{proof}
+
+For $x \in T$, quadratic reciprocity gives
+\begin{equation}\label{eq:qr}
+  \leg{x}{s} = \varepsilon_x \quad \text{if } s \equiv 1 \pmod 4, \qquad
+  \leg{x}{s} = \varepsilon_x\, \chi(x) \quad \text{if } s \equiv 3 \pmod 4 .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}(b)]
+By Lemma~\ref{lem:P}(i), $s\equiv3\pmod4$ and $\ord_x(s)$ is odd for
+$x\in T$. Thus $\varepsilon_x=1$, and~\eqref{eq:qr} gives
+$\leg{x}{s}=\chi(x)$. Apply Lemma~\ref{lem:K}(i).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}(c)]
+Suppose both equations hold with exponents $e_1,e_2$, respectively.
+Taking Legendre symbols in $2s^{e_1}\equiv-1$ and $2s^{e_2}\equiv1\pmod x$
+gives $\varepsilon_x^{e_1+e_2}=\chi(x)$ for $x\in T$.
+If $e_1+e_2$ is even, $\chi(t)=\chi(w)=1$, so Lemma~\ref{lem:K}(ii)
+excludes $\mathrm{H}^+_s$.
+Otherwise $\varepsilon_x=\chi(x)$. For $s\equiv1\pmod4$, apply
+\eqref{eq:qr} and Lemma~\ref{lem:K}(i). For $s\equiv3\pmod4$,
+\eqref{eq:qr} gives $\leg{x}{s}=1$ for both $x$, contradicting
+$\leg{N}{s}=\leg{-1}{s}=-1$ in $\mathrm{H}^-_s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}(d)]
+The congruence $s^{e_0}\equiv-1\pmod x$ gives
+$\varepsilon_x^{e_0}=\chi(x)$ for $x\in T$. If $e_0$ is even, $\chi(t)=\chi(w)=1$, so apply
+Lemma~\ref{lem:K}(ii). Otherwise $s\equiv1\pmod4$ by Lemma~\ref{lem:P}(ii),
+so $\leg{x}{s}=\varepsilon_x=\chi(x)$ by~\eqref{eq:qr}; apply
+Lemma~\ref{lem:K}(i).
+\end{proof}
+
+\begin{remark}
+The proofs of Lemma~\ref{lem:P} and of Theorem~\ref{thm:A} do not use that $T$
+has two elements. They hold for any finite set $T$ of odd primes not containing
+$s$, with $N$ running over the integers whose set of prime factors is exactly
+$T$. For $m \ge 4$, however, the reduction of Lemma~\ref{lem:red} breaks down,
+because a solution need not have a lone prime. For example,
+$\binom{115}{2}=3\cdot5\cdot19\cdot23$, with $114=2\cdot3\cdot19$
+and $115=5\cdot23$.
+\end{remark}
+
+\section{Parity patterns}\label{sec:C}
+
+Let $p_1,\dots,p_m$ be distinct odd primes. For a nonsquare integer $D>1$,
+let $\eta=X+Y\sqrt D$ be the fundamental positive solution of
+$x^2-Dy^2=1$. Write $\bar\eta=\eta^{-1}$ and define the Lucas sequence
+\[
+  U_k = \frac{\eta^k - \bar\eta^k}{\eta - \bar\eta} \qquad (k \ge 1).
+\]
+Its parameters are $P=2X$ and $Q=1$, with $U_1=1$, $U_2=2X$ and
+$y_k=YU_k$ for $\eta^k=x_k+y_k\sqrt D$. Also $U_d\mid U_k$ if $d\mid k$.
+For a prime $\ell\nmid2DY$, let $\rho(\ell)$ denote its rank of apparition;
+then $\ell\mid U_k$ if and only if $\rho(\ell)\mid k$. A primitive divisor
+of $U_k$ is a prime dividing $U_k$ but not $4DY^2U_1\cdots U_{k-1}$;
+its rank is $k$.
+
+\begin{lemma}\label{lem:car}
+For every $k \notin \{1, 2, 6\}$ the number $U_k$ has a primitive divisor.
+\end{lemma}
+
+\begin{proof}
+Carmichael's theorem~\cite{Car,Yab} gives a prime $\ell$ dividing $U_k$
+but no earlier term (the exceptional case $(k,P,Q)=(12,1,-1)$ does not
+arise). Since $k\ge3$ and $U_2=2X$, the prime $\ell$ is odd.
+If $\ell\nmid DY$, we are done. Otherwise $\ell\nmid X$ and
+$U_j\equiv jX^{j-1}\pmod\ell$, so $k=\ell$. Any other prime $q$ dividing
+$U_\ell$ is odd by the recurrence and cannot divide $DY$, since such a
+prime would divide $U_j$ precisely for $q\mid j$. Its rank must therefore
+be $\ell$. It remains to exclude $U_\ell$ being a power of $\ell$.
+For $\ell=3$, $U_3=(2X-1)(2X+1)$ has two coprime factors exceeding $1$.
+For $\ell\ge5$, in the identity
+\[
+  2^{\ell - 1} U_\ell = \sum_{j=0}^{(\ell-1)/2} \binom{\ell}{2j+1}
+  P^{\ell - 1 - 2j} (P^2 - 4)^j ,
+\]
+the term $j=0$ has $\ell$-adic valuation $1$ and all other terms have
+valuation at least $2$. Thus $v_\ell(U_\ell)=1$, whereas $U_\ell>\ell$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Let $n$ be a solution with exponents $\alpha_i$, and let $O$ be the set of
+indices $i$ with $\alpha_i$ odd. Put $x = 2n + 1$,
+\[
+  D = 2 \prod_{i \in O} p_i, \qquad
+  y = 2 \prod_{i \in O} p_i^{(\alpha_i - 1)/2} \prod_{i \notin O}
+  p_i^{\alpha_i/2} .
+\]
+Then $x^2-1=4n(n+1)=Dy^2$. Since $D$ is squarefree and even,
+$x+y\sqrt D=\eta^k$ for some $k\ge1$, and $y=YU_k$. The fundamental
+solution depends only on the parity pattern. Define
+\[
+  E = \{p_i : i \notin O\}, \qquad
+  E' = \{q \in E : q \nmid Y\}, \qquad
+  R = \{\rho(q) : q \in E'\} .
+\]
+These sets depend only on the parity pattern. Every prime of $E$ divides
+$y$, whose prime factors belong to $\{2,p_1,\dots,p_m\}$.
+We claim that
+\[
+  \{d:d\mid k\}\setminus\{1,6\}\subseteq R\subseteq\{d:d\mid k\}.
+\]
+Indeed, each $q\in E'$ divides $U_k$, so $\rho(q)\mid k$. Conversely, if
+$d\mid k$ and $d\notin\{1,2,6\}$, a primitive divisor $\ell$ of $U_d$
+(Lemma~\ref{lem:car}) divides $y$ but not $2DY$. Hence $\ell\in E'$ and
+$\rho(\ell)=d$. If $2\mid k$, then $U_2=2X\mid y$. Since $X>1$ is odd
+and coprime to $DY$, any prime divisor of $X$ belongs to $E'$ and has
+rank $2$.
+
+Suppose two solutions have the same parity pattern, with indices $k_1\le k_2$.
+The inclusions above hold for both indices. If neither belongs to $\{1,6\}$,
+then $k_1\mid k_2$ and $k_2\mid k_1$. If $k_1=1$, then $R=\emptyset$,
+forcing $k_2=1$. If $k_1=6$, then $2,3\in R$, so $6\mid k_2$; any
+$k_2\ne6$ would also belong to $R$ and divide $6$. Thus $k_1=k_2$ in all
+cases, proving uniqueness for each parity pattern.
+\end{proof}
+
+The same proof gives the following restrictions on the index $k$.
+
+\begin{proposition}\label{prop:k}
+In the notation of the proof of Theorem~\ref{thm:C}, let $\tau(k)$ be the number
+of divisors of $k$. Then
+\begin{enumerate}
+  \item[(a)] $k$ is odd, $R = \{d \mid k : d > 1\}$ and $\tau(k) \le 1 + |E'|$;
+  in particular $k = 1$ if and only if every prime of $E$ divides $Y$;
+  \item[(b)] write $n = d_1 u^2$ and $n + 1 = d_2 v^2$ with $d_1, d_2$
+  squarefree. Then $d_1 d_2 = D$, and $(X - 1)/2 = d_1 a^2$, $(X + 1)/2 = d_2 b^2$
+  for some integers $a, b$. That is, which of the primes dividing $D$ divide $n$
+  and which divide $n + 1$ depends only on the parity pattern.
+\end{enumerate}
+For three odd primes, $k \in \{1, \ell, \ell^2, \ell^3, \ell\ell'\}$ with
+$\ell, \ell'$ odd primes.
+\end{proposition}
+
+\begin{proof}
+(a) If $k$ is even, $x_k=2x_{k/2}^2-1$, so $n+1=x_{k/2}^2$. Whether
+this square is even or odd, $n(n+1)/2$ is even, contradicting that it is a
+product of odd primes. Hence $k$
+is odd. The inclusions in the proof of Theorem~\ref{thm:C} give
+$R=\{d:d\mid k,\ d>1\}$, and $\tau(k)-1=|R|\le|E'|$.
+
+(b) Since $n(n+1)=D(y/2)^2$ and $\gcd(n,n+1)=1$, write
+$n=d_1u^2$, $n+1=d_2v^2$, where $d_1d_2=D$. Likewise $Y$ is even (as
+$D\equiv2\pmod4$), so $m=(X-1)/2$ satisfies $m(m+1)=D(Y/2)^2$.
+Write $m=d_1'a^2$, $m+1=d_2'b^2$. Then
+\[
+  (v\sqrt{d_2}+u\sqrt{d_1})^2=\eta^k,\qquad
+  (b\sqrt{d_2'}+a\sqrt{d_1'})^2=\eta.
+\]
+As $k$ is odd, the positive square roots give
+\[
+  v\sqrt{d_2}+u\sqrt{d_1}
+  =(b\sqrt{d_2'}+a\sqrt{d_1'})^k
+  =B\sqrt{d_2'}+A\sqrt{d_1'}
+\]
+for positive integers $A,B$. Moreover, multiplication by
+$(b\sqrt{d_2'}-a\sqrt{d_1'})^k$ gives
+$d_2'B^2-d_1'A^2=1$. By linear independence of distinct squarefree
+radicals, the unordered pairs coincide. If they were interchanged, we
+would have $v=A$, $u=B$, giving $d_2v^2-d_1u^2=-1$, contrary to
+$n+1-n=1$. Thus $d_1=d_1'$ and $d_2=d_2'$.
+\end{proof}
+
+For $n=4374=2\cdot3^7$ we have $D=42$ and $k=3$; for
+$n=23762=2\cdot109^2$, with $n+1=3\cdot89^2$, we have $D=6$, $k=5$ and
+$U_5=89\cdot109$. The index need not be $1$, and Proposition~\ref{prop:k}
+does not give an absolute bound on $k$.
+
+\begin{remark}
+If all exponents are odd, then $E=\emptyset$ and $k=1$, recovering
+Størmer's theorem (see~\cite{Leh}). Unlike the usual problem of finding
+consecutive integers with prescribed allowed prime factors, the primes
+outside $D$ here must divide $y$. This is what makes the bound uniform.
+\end{remark}
+
+\begin{corollary}\label{cor:C}
+Let $s, t, w$ be distinct odd primes.
+\begin{enumerate}
+  \item[(a)] Two solutions of $\mathrm{H}^+_s$ (or of $\mathrm{H}^-_s$, or a
+  solution of $\mathrm{P}^-_s$ and one of $\mathrm{H}^-_s$) have different
+  parity vectors $(e, f, g) \bmod 2$.
+  \item[(b)] $\mathrm{H}^+_s$ has at most six solutions and $\mathrm{H}^-_s$
+  at most eight.
+  \item[(c)] If $\mathrm{P}^-_s$ holds with $s^{e_0} + 1 = 2t^a w^b$ and
+  $\mathrm{H}^-_s$ with $t^c w^d + 1 = 2s^{e_2}$, then the exponents
+  $e_0, a, b, e_2, c, d$ are not all odd.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) and (c) are Theorem~\ref{thm:C} for the three primes $s, t, w$. In (b),
+Lemma~\ref{lem:H}(i) shows that $f$ and $g$ are not both even in
+$\mathrm{H}^+_s$, so only six parity vectors are possible.
+\end{proof}
+
+We next consider the index for $\mathrm{H}^\pm_s$ without restricting the
+prime factors of $N$. Let $D\ge1$ and $E\ge2$ be squarefree, with $DE$ nonsquare.
+Let $S$ consist of $x\sqrt D+y\sqrt E$ with $x,y$ positive integers and
+$Dx^2-Ey^2=\pm1$. If nonempty, $S$ has a least element $\varepsilon_0$.
+The norm-$\pm1$ elements of the forms $x\sqrt D+y\sqrt E$ and
+$u+v\sqrt{DE}$, with integer coefficients, form a discrete subgroup of
+$\mathbb R^\times$. Its positive part is cyclic, and the two forms coincide
+for $D=1$; for $D>1$ the first form is the odd-power coset. Thus
+$S=\{\varepsilon_0^K:K\ge1\}$ for $D=1$, and
+$S=\{\varepsilon_0^K:K\ge1\text{ odd}\}$ for $D>1$.
+
+\begin{lemma}\label{lem:fund}
+Let $s$ be an odd prime, $D \ge 1$ squarefree with $s \nmid D$, and suppose
+\[
+  DX^2 = 2s^e + \sigma, \qquad X, e \ge 1, \ \sigma = \pm 1 .
+\]
+Put $h = \lfloor e/2 \rfloor$ and $E = 2s^{e - 2h}$, so that
+$\varepsilon = X\sqrt D + s^h\sqrt E$ lies in $S$. Then $\varepsilon = \varepsilon_0$,
+except in the following cases:
+\begin{enumerate}
+  \item[(i)] $e$ is odd, $s = 3$, $D = 7$, $\varepsilon_0 = \sqrt7 + \sqrt6$ and
+  $\varepsilon = \varepsilon_0^3$;
+  \item[(ii)] $e$ is even and $D \in \{1, 3\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $\varepsilon=\varepsilon_0^K$. If $K>1$, choose a prime $\ell\mid K$
+and put $\varepsilon_0^{K/\ell}=a\sqrt D+b\sqrt E$. For $\ell=2$ (possible
+only when $D=1$), the coefficient of $\sqrt E$ in its square is $2ab$, which
+cannot equal $s^h$. For odd $\ell$, coefficient comparison gives
+$a\mid X$ and $s^h=bB$, where
+\[
+  B = \sum_{j} \binom{\ell}{2j+1} (Da^2)^{(\ell-1)/2 - j} (Eb^2)^j
+\]
+Both $b$ and $B$ are powers of $s$. Also $B\ge\ell\ge3$, so $s\mid B$,
+and $s\nmid Da$ because $DX^2\equiv\sigma\pmod s$.
+
+If $s\mid Eb^2$, reduction modulo $s$ gives
+$B\equiv\ell(Da^2)^{(\ell-1)/2}\pmod s$, hence $\ell=s$. Unless $s=3$
+and $b=1$, all terms with $j\ge1$ vanish modulo $s^2$. Thus $v_s(B)=1$,
+contradicting $B>s(Da^2)^{(s-1)/2}\ge s$. In the exceptional case $E=6$,
+$Da^2=6\pm1$, and $B=3(Da^2+2)\in\{21,27\}$. Hence $D=7$, $a=1$.
+Since $b=1$, the element $\sqrt7+\sqrt6$ is fundamental and $K=3$.
+
+If $s\nmid Eb^2$, then $e$ is even and $b=1$. Therefore $Da^2=2\pm1$,
+which gives $D\in\{1,3\}$.
+\end{proof}
+
+For example, $n = 23762 = 2 \cdot 109^2$, $n + 1 = 3 \cdot 89^2$ is case (ii)
+with $D = 3$ and $\varepsilon = (\sqrt3 + \sqrt2)^5$, and
+$2 \cdot 5^2 - 1 = 7^2$, $2 \cdot 13^4 - 1 = 239^2$ are case (ii) with $D = 1$.
+A computer check of all $s < 300$ and $2s^e < 10^{16}$ (with $DE < 10^{13}$,
+734 cases, $X$ arbitrary) found no other exception.
+
+Suppose two solutions differ only in the parity of $e$, so that
+$N_i=DX_i^2$ for the same $D\mid tw$. Outside the exceptions of
+Lemma~\ref{lem:fund}, they are fundamental solutions of the respective equations
+\[
+  |Dx^2-2y^2|=1,\qquad |Dx^2-2sy^2|=1,
+\]
+with $y$ a power of $s$. This condition alone does not exclude coexistence:
+the two units lie in different quadratic fields.
+
+For $D=1$ we use Gaussian integers.
+
+\begin{lemma}\label{lem:gauss}
+Let $s$ be a prime.
+\begin{enumerate}
+  \item[(a)] If $x^2 + 1 = 2s^n$ and $n = dm$ with $d$ odd, then
+  $x'^2 + 1 = 2s^m$ for some integer $x'$.
+  \item[(b)] If $s \ne 5$, then $2s - 1$ and $2s^2 - 1$ are not both squares.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $s\mid x^2+1$, $-1$ is a square modulo $s$, so $s\equiv1\pmod4$.
+Hence $s$ splits as $s=\pi\bar\pi$ in $\mathbb Z[i]$.
+The factors $x+i$ and $x-i$ share only the prime $1+i$, to valuation $1$.
+By unique factorization, after exchanging $\pi$ and $\bar\pi$ if necessary,
+$x+i=(1+i)\varepsilon\pi^n$ for a unit $\varepsilon$. As $d$ is odd, write
+$x+i=(1+i)\Pi^d$ with $\Pi=A+Bi$ an associate of $\pi^m$.
+Subtracting the conjugate gives $i\Pi^d-\bar\Pi^d=i-1$. Choose $k$ with
+$kd\equiv1\pmod4$ and set $\rho=i^k\Pi$. Then
+$\rho-\bar\Pi\mid\rho^d-\bar\Pi^d=i-1$. Since $k$ is odd, the nonzero
+factor $\rho-\bar\Pi$ is $(A+B)(i-1)$ or $(B-A)(1+i)$. Hence
+$|A+B|=1$ or $|A-B|=1$. The norm identity
+$(A-B)^2+(A+B)^2=2s^m$ proves the assertion.
+
+(b) Suppose $2s - 1 = u^2$ and $2s^2 - 1 = X^2$. Then $s \equiv 1 \pmod 4$, and
+$u^2 \equiv X^2 \equiv -1 \pmod s$, so $X \equiv \pm u \pmod s$. For $s \ge 5$
+we have $1.37s < X < 1.42s$, so $r = X - s$ satisfies $0.37s < r < 0.42s$ and
+$r \equiv \pm u$. But $u < \sqrt{2s}$, so $r = u$ forces $s < 15$ and
+$r = s - u$ forces $s < 6$. The primes $s \equiv 1 \pmod 4$ below $15$ are $5$
+and $13$, and $2 \cdot 13^2 - 1 = 337$ is not a square.
+\end{proof}
+
+\begin{proposition}\label{prop:D1}
+Suppose that $\mathrm{H}^+_s$, or $\mathrm{H}^-_s$, has two solutions
+$N_1, N_2$ with support $\{t, w\}$ such that $e_1 \not\equiv e_2 \pmod 2$. Then
+$N_1$ and $N_2$ are not both squares.
+\end{proposition}
+
+\begin{proof}
+Let $N_i = X_i^2$, with $e_1$ odd and $e_2$ even. An odd square is
+$1 \bmod 8$, so $X^2 - 1 = 2s^e$ is impossible, and both solutions are
+solutions of $\mathrm{H}^-_s$: $X_i^2 + 1 = 2s^{e_i}$. Then $s \equiv 1 \pmod 4$.
+Modulo $x \in T$ we have $2s^{e_1} \equiv 2s^{e_2} \equiv 1$, so
+$s^{e_2 - e_1} \equiv 1$ with $e_2 - e_1$ odd, and $(s/x) = 1$. By quadratic
+reciprocity $(x/s) = 1$, so $X_1$ is a square modulo $s$. Since $X_1^2 \equiv -1$,
+there is an element of order $8$ modulo $s$, and $s \equiv 1 \pmod 8$.
+
+By Lemma~\ref{lem:gauss}(a) with $d = e_1$, $2s - 1$ is a square. Write
+$e_2 = 2^j d$ with $d$ odd and $j \ge 1$. By Lemma~\ref{lem:gauss}(a),
+$x'^2 + 1 = 2s^{2^j}$ for some $x'$. If $j = 1$, this contradicts
+Lemma~\ref{lem:gauss}(b), since $s \ne 5$. If $j \ge 2$, then
+$x'^2 + 1 = 2y^4$ with $y = s^{2^{j-2}}$. By Ljunggren's
+theorem~\cite{Lj, ST} the only solutions with $y > 1$ are $239^2 + 1 = 2 \cdot 13^4$,
+so $s = 13$, which is not $1 \bmod 8$.
+\end{proof}
+
+The support assumption in Proposition~\ref{prop:D1} is used only to obtain
+$s\equiv1\pmod8$, excluding $s=5,13$. Lemma~\ref{lem:gauss}(b) is sharp:
+$2\cdot5-1=3^2$ and $2\cdot5^2-1=7^2$. For the class $D=3$ in
+$\mathrm{H}^+_s$, the analogue of Lemma~\ref{lem:gauss}(a) fails, as the
+example $3\cdot389^2=2\cdot61^3+1$ shows: $(2\cdot61+1)/3=41$ is not a square.
+
+\begin{remark}\label{rem:D3}
+Let $\mathrm{H}^+_s$ have two solutions with support $\{t, w\}$, with
+$e_1$ odd, $e_2$ even and $N_1 = 3X_1^2$, $N_2 = 3X_2^2$. Write
+$(\sqrt3 + \sqrt2)^\ell = A_\ell\sqrt3 + B_\ell\sqrt2$.
+\begin{enumerate}
+  \item[(a)] By Lemma~\ref{lem:fund}, $X_2 = A_\ell$ and $s^{e_2/2} = B_\ell$ for
+  a prime $\ell$. Since $A_\ell \equiv \ell\, 2^{(\ell-1)/2} \pmod 3$, we have
+  $3 \nmid A_\ell$, so $t = 3$ and $A_\ell = w^{g_2/2}$. Thus $A_\ell$ and
+  $B_\ell$ are both prime powers.
+  \item[(b)] Reducing $3X_1^2 = 2s^{e_1} + 1$ modulo $3$ and $8$, with $e_1$ odd,
+  gives $s \equiv 1 \pmod{12}$. Since $B_\ell \equiv 2^{(\ell-1)/2}
+  \pmod 3$, this means $\ell \equiv 1 \pmod 4$.
+  \item[(c)] For every prime $x$ dividing $N_1$ and $N_2$,
+  Proposition~\ref{prop:H12}(a) gives $s^\delta \equiv 1 \pmod x$ with $\delta$ odd,
+  so $\ord_x(s)$ is odd. Since $s^{e_1} \equiv -1/2 \pmod x$, also
+  $\ord_x(-2)$ is odd. (In the same way, two solutions of $\mathrm{H}^-_s$ whose
+  exponents $e$ have different parity force $\ord_x(2)$ to be odd.)
+\end{enumerate}
+For $\ell = 5$ we get $A_5 = 89$, $B_5 = 109$, which is the solution
+$n = 23762$. Here $\ord_{89}(2) = 11$, so $\ord_{89}(-2) = 22$, and (c) shows that
+$\mathrm{H}^+_{109}$ has no solution with $e$ odd and support $\{3, 89\}$. Among
+the primes $\ell \equiv 1 \pmod 4$ below $1500$, $\ell = 5$ is the only one for
+which $A_\ell$ and $B_\ell$ are both prime powers. So the case $D = 3$ would
+need a prime $\ell > 1500$ with $A_\ell$ and $B_\ell$ prime powers and with
+$\ord_w(-2)$ odd. We cannot exclude this.
+\end{remark}
+
+\section{One solution in each square class}\label{sec:class}
+
+By Corollary~\ref{cor:C}(a), two distinct solutions in a fixed square class
+must have exponents $e$ of opposite parity. We use the following descent.
+
+\begin{lemma}\label{lem:desc}
+Let $D \ge 3$ and $m \ge 0$ be integers.
+\begin{enumerate}
+  \item[(a)] If $D \equiv 1 \pmod 4$, then $a^2 + Db^2 = 2^{2m+1}$ has no
+  integer solutions.
+  \item[(b)] If $D \equiv 3 \pmod 4$ and $a^2 - Db^2 = -2^{2m+1}$ has an integer
+  solution, then $a^2 - Db^2 = -2$ has an integer solution.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In both cases the left side is $a^2+b^2\pmod4$. If $m\ge1$, both $a,b$
+are even, so division by $4$ reduces $m$ by one. At $m=0$, part (b) follows,
+while in (a) the equation $a^2+Db^2=2$ is impossible for $D\ge3$.
+\end{proof}
+
+\begin{proposition}\label{prop:flip}
+Let $s$ be an odd prime, $D \ge 3$ an integer with $s \nmid D$, and
+$\epsilon \in \{1, -1\}$. Suppose that
+\[
+  Dx_1^2 + \epsilon = 2s^{e_1}, \qquad Dx_2^2 + \epsilon = 2s^{e_2}
+\]
+with integers $x_1, x_2$ and $e_1, e_2 \ge 1$, and that
+$v_2(e_1) \ne v_2(e_2)$. Then $\epsilon = -1$ and the equation
+$a^2 - Db^2 = -2$ has an integer solution.
+\end{proposition}
+
+\begin{proof}
+Put $\delta = -\epsilon D$, $R = \mathbb{Z}[\sqrt\delta]$ and
+$\alpha_i = 1 + x_i\sqrt\delta$. Then
+\[
+  N(\alpha_i) = 1 - \delta x_i^2 = 1 + \epsilon D x_i^2 = 2\epsilon s^{e_i} .
+\]
+Each $x_i$ is odd, and reduction modulo $4$ gives $D\equiv\epsilon\pmod4$ and hence
+$\delta\equiv3\pmod4$. Modulo $s$, $\delta x_i^2\equiv1$; after changing
+the sign of $x_2$ we may assume $x_1\equiv x_2\pmod s$. Choose $\lambda$
+with $\lambda x_1\equiv1\pmod s$, so $\lambda^2\equiv\delta\pmod s$.
+
+Since $s\nmid4\delta$, the localization
+$R_{(s)}=\mathbb Z_{(s)}[\sqrt\delta]$ is a semilocal Dedekind domain with
+maximal ideals
+\[
+  \mathfrak p=(s,\sqrt\delta-\lambda),\qquad
+  \bar{\mathfrak p}=(s,\sqrt\delta+\lambda),
+\]
+and $sR_{(s)}=\mathfrak p\bar{\mathfrak p}$. As $\alpha_i\equiv2\pmod{\mathfrak p}$,
+the norm identity gives $v_{\mathfrak p}(\alpha_i)=0$ and
+$v_{\bar{\mathfrak p}}(\alpha_i)=e_i$.
+
+Put $g=\gcd(e_1,e_2)$, $n_1=e_2/g$, $n_2=e_1/g$ and $M=e_1n_1=e_2n_2$.
+By hypothesis $n_1+n_2$ is odd. The element
+$\gamma=\alpha_1^{n_1}\bar\alpha_2^{n_2}$ has valuation $M$ at both primes
+above $s$, so $\gamma/s^M\in R_{(s)}$. Since $\gamma\in R$, we obtain
+$\gamma'=\gamma/s^M\in R$. Its norm is
+\[
+  N(\gamma') = \frac{N(\alpha_1)^{n_1} N(\alpha_2)^{n_2}}{s^{2M}}
+  = (2\epsilon)^{n_1 + n_2} = \epsilon\, 2^{n_1 + n_2} .
+\]
+Writing $\gamma'=a+b\sqrt\delta$, Lemma~\ref{lem:desc}(a) excludes
+$\epsilon=1$, whereas for $\epsilon=-1$ Lemma~\ref{lem:desc}(b) gives
+an integer solution of $a^2-Db^2=-2$.
+\end{proof}
+
+For squarefree $D$ and $\epsilon=1$, the ideal-theoretic interpretation is
+$(\alpha_i)=\mathfrak q\bar{\mathfrak p}^{e_i}$ with $\mathfrak q^2=(2)$.
+The class of $\mathfrak q$ has order $2$ (a generator would have norm $2$,
+impossible for $D\ge3$),
+which determines $v_2(e_i)$. The localization argument also allows
+nonsquarefree $D$.
+
+The proposition does not use that $Dx_i^2$ is composed of two primes, and
+local conditions do not see it. For example, for $D = 17$ and $s = 13$ both
+$17x^2 + 1 = 2z^2$ and $17x^2 + 1 = 2 \cdot 13 y^2$ are solvable modulo every
+prime power, but by Proposition~\ref{prop:flip} they cannot both hold with $z$
+and $y$ powers of $13$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(a)]
+Let $N_i=DX_i^2$ be two solutions in the same square class. If the exponents
+$e_i$ have the same parity, Corollary~\ref{cor:C}(a) gives equality. Otherwise
+Proposition~\ref{prop:flip} excludes $D\ge3$, and
+Proposition~\ref{prop:D1} excludes $D=1$. There are four square classes.
+\end{proof}
+
+For $\mathrm{H}^+_s$ we obtain the following necessary conditions.
+
+\begin{proposition}\label{prop:Hpclass}
+Two different solutions of $\mathrm{H}^+_s$ in the same square class $D$ can
+only occur if $D \equiv 3 \pmod 8$, $s \equiv 1 \pmod 4$, the exponents $e_1,
+e_2$ have different parity and $a^2 - Db^2 = -2$ has an integer solution.
+\end{proposition}
+
+\begin{proof}
+Distinct solutions in the same class must have $e_1\not\equiv e_2\pmod2$
+by Corollary~\ref{cor:C}(a). Proposition~\ref{prop:flip} gives the norm
+condition. Since $N=DX^2\equiv D\pmod8$, the congruence $N=2s^e+1$ fixes
+the parity of $e$ when $s\equiv3\pmod4$. Thus $s\equiv1\pmod4$ and
+$D\equiv3\pmod8$.
+\end{proof}
+
+For a prime $D \equiv 3 \pmod 8$ the equation $a^2 - Db^2 = -2$ is always
+solvable, so Proposition~\ref{prop:Hpclass} gives new information only for the
+class $D = tw$. If $t$ or $w$ is $\equiv 5$ or $7 \pmod 8$, then $-2$ is not a
+square modulo that prime, and $a^2 - tw\,b^2 = -2$ has no solution at all. Among
+the pairs of primes $t < w < 400$ with one of them $\equiv 1$ and the other
+$\equiv 3 \pmod 8$, about one third have no solution of
+$a^2 - tw\,b^2 = -2$.
+
+We now use quadratic characters to distinguish the remaining square classes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(b)]
+For $N=t^fw^g=2s^e+1$, reduction modulo $s$ gives
+\[
+  \leg{t}{s}^f\leg{w}{s}^g=1.
+\]
+By Lemma~\ref{lem:H}(i), $f,g$ are not both even. If exactly one character
+is $-1$, its exponent is even and the other is odd; if both are $-1$, both
+exponents are odd. Thus the square class $D$ is fixed.
+
+If $s\equiv3\pmod4$, then $N\equiv D\pmod8$ determines the parity of $e$.
+If $s\equiv1\pmod4$, choose $x\in T$ with $\leg{x}{s}=-1$. Reciprocity
+gives $\leg{s}{x}=-1$, and $2s^e\equiv-1\pmod x$ yields
+$\leg{2}{x}(-1)^e=\leg{-1}{x}$. Again the parity of $e$ is fixed.
+Corollary~\ref{cor:C}(a) proves uniqueness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(c)]
+Write $N=DX^2=2s^e-1$. Then $D\equiv1\pmod4$, and $D\ne1$ because
+$N\equiv-1\pmod s$ with $s\equiv3\pmod4$. If at least one of $t,w$ is
+$3\pmod4$, exactly one of $t,w,tw$ is $1\pmod4$, so $D$ is fixed.
+Since $N\equiv D\pmod8$ is $1$ or $5$ according as $e$ is even or odd,
+Corollary~\ref{cor:C}(a) again gives uniqueness.
+\end{proof}
+
+\section{Towards (H3)}\label{sec:H3}
+
+Suppose $s^{e_0}+1=2N_0$ and $N_2+1=2s^{e_2}$, with both $N_i$ having
+support $T$. Put $G=\gcd(N_0,N_2)$, so $tw\mid G$. The next proposition
+adapts an argument of Á.~Pintér (private communication) for two primes.
+
+\begin{proposition}\label{prop:H3}
+In this situation
+\begin{enumerate}
+  \item[(a)] $G$ divides $2^{e_0} - (-1)^{e_2}$; in particular
+  $2^{e_0} \equiv (-1)^{e_2} \pmod{tw}$;
+  \item[(b)] $N_0 \nmid N_2$;
+  \item[(c)] $e_0 \ne e_2$;
+  \item[(d)] if $e_2 > e_0$, then $G \mid 2s^{e_2 - e_0} + 1$, and if
+  $e_0 > e_2$, then $G \mid s^{e_0 - e_2} + 2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Modulo $G$, $s^{e_0}\equiv-1$ and $2s^{e_2}\equiv1$, giving
+$2^{e_0}(-1)^{e_2}\equiv1\pmod G$.
+
+(b) If $N_0\mid N_2$, part (a) implies $15\le N_0\le2^{e_0}+1$ and
+$e_0\ge3$. But $N_0=(s^{e_0}+1)/2>2^{e_0}+1$.
+
+(c) If $e_0=e_2$, the congruences in (a) give $tw\mid3$, impossible.
+
+(d) For $\delta=|e_2-e_0|$, use the identities
+\[
+  4s^\delta N_0-N_2=2s^\delta+1\quad(e_2>e_0),\qquad
+  4N_0-s^\delta N_2=s^\delta+2\quad(e_0>e_2).
+\]
+\end{proof}
+
+The divisibility bound in (a) is sharp for two primes: for $\{3,5\}$,
+$N_0=N_2=5$, $e_0=2$, $e_2=1$, and $G=2^2+1$. An analogous argument
+in the two-prime case can use congruences modulo powers of $s$, since
+$N_0,N_2$ are powers of a common base. Here (b) leaves open $N_2\mid N_0$
+and the case in which the valuations at $t$ and $w$ are ordered oppositely.
+
+For the proof of Theorem~\ref{thm:D}(d), we use the following two results.
+
+\begin{theorem}[Størmer, Ljunggren]\label{thm:LS}
+If $x^2 + 1 = 2y^n$ with integers $x \ge 0$, $y \ge 1$ and $n \ge 3$, then
+$x \le 1$ or $(x, y, n) = (239, 13, 4)$.
+\end{theorem}
+
+If $n$ has an odd prime divisor $\ell$, apply Størmer's theorem~\cite[§3]{St}
+to $x^2+1=2(y^{n/\ell})^\ell$. Otherwise $n=2^m$, $m\ge2$, and
+Ljunggren~\cite{Lj,ST} gives $x=1$ or $x=239$, $y^{2^{m-2}}=13$; the
+latter requires $m=2$.
+
+\begin{theorem}[Bennett and Levin~{\cite[Proposition~1]{BL}}]\label{thm:BL}
+Let $x, y, n, q$ be integers with $|x| > 1$, $|y| > 1$, $n > 2$, $q \ge 2$ and
+$(x^n - 1)/(x - 1) = y^q$. If $(x, y, n, q)$ is not one of $(3, 11, 5, 2)$,
+$(7, 20, 4, 2)$, $(18, 7, 3, 3)$, $(-19, 7, 3, 3)$, then $q$ is odd and
+$|x| \ge 10^4$.
+\end{theorem}
+
+\begin{lemma}\label{lem:NL}
+Let $X \ge 2$ and $b \ge 2$ be integers, $w \ge 2$, and $p \ge 5$ a prime with
+$(X + 1)w^b = X^p + 1$. Then $b$ is odd and $X \ge 10^4$.
+\end{lemma}
+
+\begin{proof}
+For any prime $q\mid b$, put $y=w^{b/q}\ge2$. Then
+\[
+  \frac{(-X)^p-1}{-X-1}=\frac{X^p+1}{X+1}=y^q.
+\]
+Since $p\ge5$ and $-X<0$, none of the exceptions in Theorem~\ref{thm:BL}
+applies. Thus $X\ge10^4$ and every prime divisor $q$ of $b$ is odd.
+\end{proof}
+
+\subsection{Half-orders}
+
+Write $N_0=t^aw^b$ and $N_2=t^cw^d$. For $x\in T$, let
+$h_x=\tfrac12\ord_x(s)$ be the \emph{half-order}, the least positive
+integer with $s^{h_x}\equiv-1\pmod x$. By Lemma~\ref{lem:P}(ii),
+$e_0=\lcm(h_t,h_w)$, with both $e_0/h_t$ and $e_0/h_w$ odd.
+
+\begin{lemma}\label{lem:ltesize}
+Let $x$ be an odd prime, $h \ge 1$ with $s^h \equiv -1 \pmod x$, and $m \ge 1$
+odd. If $x^f \mid s^{hm} + 1$, then $x^f \le s^h m$.
+\end{lemma}
+
+\begin{proof}
+LTE gives $v_x(s^{hm}+1)=v_x(s^h+1)+v_x(m)$. Hence
+$x^f\le (s^h+1)m/2\le s^hm$.
+\end{proof}
+
+\begin{lemma}\label{lem:struct}
+If $h_t \le h_w$, then $h_w = e_0$.
+\end{lemma}
+
+\begin{proof}
+If $h_t=h_w$, then $e_0=\lcm(h_t,h_w)=h_w$. Assume $h_t<h_w<e_0$. Then $m_t=e_0/h_t$ and $m_w=e_0/h_w$ are odd,
+with $m_t\ge5$ and $m_w\ge3$. Lemma~\ref{lem:ltesize} gives
+\[
+  s^{e_0}<2N_0\le2s^{h_t+h_w}m_tm_w.
+\]
+Put $k=e_0-h_t-h_w\ge7e_0/15$. Since $h_w\ge2$, we have
+$2m_tm_w\le e_0^2$. Also $e_0\ge9$: for $e_0\le8$ the factorization
+$e_0=h_tm_t$ would force $e_0\in\{5,7\}$, contrary to
+$e_0=h_wm_w$. For $e_0\ge9$, $e_0^2\le3^{7e_0/15}$.
+Consequently $s^k<2m_tm_w\le e_0^2\le3^k\le s^k$, a contradiction.
+\end{proof}
+
+\subsection{Unequal half-orders}
+
+In this subsection $h_t < h_w = e_0$. We write $h = h_t$ and
+$m = e_0/h$, an odd number $\ge 3$.
+
+\emph{Step 1.} We have $s^h+1=2t^\alpha$, $h$ is a power of $2$, and $m$
+is prime. Indeed, $s^h+1\mid2N_0$ and $w\nmid s^h+1$. If $h=2^il$ with
+$l>1$ odd, then $s^{2^i}+1\mid2t^\alpha$ but $t\nmid s^{2^i}+1$,
+impossible. If $m=dd'$ with $d,d'\ge3$, then similarly
+$s^{hd}+1=2t^\beta$. Lemma~\ref{lem:ltesize} gives
+$s^{hd}+1\le2s^hd$, contrary to $2d\le3^{d-1}\le s^{h(d-1)}$.
+
+\emph{Step 2.} From $s^h\equiv-1$ and $2s^{e_2}\equiv1\pmod t$ we obtain
+$2^h\equiv(-1)^{e_2}\pmod t$, hence $t\le2^h+1$.
+
+\emph{Step 3.} We show $h\le2$. Suppose $h=2^i$ with $i\ge2$.
+If $\alpha=1$, then $s^h+1=2t\le2^{h+1}+2<3^h+1\le s^h+1$.
+If $\alpha=2$ and $s=3$, reduction modulo $7$ gives
+$t^2\equiv5$ or $6\pmod7$, impossible. If $\alpha=2$ and $s\ge5$, then
+$s^h+1=2t^2\le2(2^h+1)^2<5^h+1\le s^h+1$. Finally, for $\alpha\ge3$,
+Theorem~\ref{thm:LS} applied to $X=s^{h/2}$ gives $X=239$, impossible
+since $X$ is a square.
+
+\emph{Step 4.} If $h=1$, Step 2 gives $t=3$ and $e_2$ odd. Thus
+$s+1=2\cdot3^\alpha$ and $e_0=m$ is prime.
+
+\emph{Step 5.} If $h=2$, Step 2 gives $t\le5$. Since $s^2\equiv-1\pmod t$,
+we have $t=5$ and $e_2$ odd. The equation $s^2+1=2\cdot5^\alpha$ gives
+$s\in\{3,7\}$ for $\alpha=1,2$, and Theorem~\ref{thm:LS} excludes
+$\alpha\ge3$. Here $e_0=2m$ with $m$ an odd prime.
+
+In either case $e_2$ is odd, so Proposition~\ref{prop:H3}(a) gives
+$w\mid2^{e_0}+1$.
+
+\begin{lemma}\label{lem:quot}
+Let $\ell \ne w$ be primes, $p$ an odd prime with $p \ne \ell$, and
+$X + 1 = 2\ell^\alpha$ with $\alpha \ge 1$. If $X^p + 1 = 2\ell^A w^B$, then
+$A = \alpha$ and $(X + 1)w^B = X^p + 1$.
+\end{lemma}
+
+\begin{proof}
+The quotient $Q=(X^p+1)/(X+1)=\ell^{A-\alpha}w^B$ is an integer and
+$Q=\sum_{i<p}(-X)^i\equiv p\not\equiv0\pmod\ell$. Hence $A=\alpha$.
+\end{proof}
+
+\begin{proposition}\label{prop:famB}
+The case $h=2$ is impossible.
+\end{proposition}
+
+\begin{proof}
+Let $X=s^2\in\{9,49\}$, so $X+1=2\cdot5^\alpha$ and $e_0=2p$ with
+$p$ an odd prime. Also $w\ne5$ and $w\mid2^{2p}+1$.
+If $p=5$, then $w=41$ from $2^{10}+1=5^2\cdot41$. But
+$(s^{10}+1)/2$ is $5^2\cdot1181$ or $5^3\cdot281\cdot4021$, neither
+divisible by $41$.
+
+For $p\ne5$, Lemma~\ref{lem:quot} gives $(X+1)w^b=X^p+1$. Since
+$(X+1)(4^p+1)<X^p+1$ for $X\ge9$ and $p\ge3$, we have $b\ge2$.
+If $p=3$, then $w=13$ and $w^b=X^2-X+1\in\{73,2353\}$, neither a
+power of $13$. If $p\ge7$, Lemma~\ref{lem:NL} gives $X\ge10^4$, impossible.
+\end{proof}
+
+\begin{proposition}\label{prop:famA}
+The case $h=1$ is impossible.
+\end{proposition}
+
+\begin{proof}
+Here $t=3$, $s=2\cdot3^\alpha-1\ge5$ and $e_0=p$ is an odd prime.
+Since $w\mid2^p+1$, we have $p\ne3$. Lemma~\ref{lem:quot} gives
+$(s+1)w^b=s^p+1$. The inequality $(s+1)(2^p+1)<s^p+1$ excludes $b=1$,
+so Lemma~\ref{lem:NL} yields $b$ odd and $s\ge10^4$. Thus $\alpha\ge2$
+and $s\equiv-1\pmod9$.
+
+In $3^cw^d+1=2s^{e_2}$, reduction modulo $9$ gives $c=1$ since $e_2$
+is odd. As $s\equiv1\pmod4$,
+\[
+  w^b=\frac{s^p+1}{s+1}=\sum_{i<p}(-s)^i\equiv1\pmod4.
+\]
+But $3w^d+1\equiv2\pmod4$ implies $w\equiv3\pmod4$, contradicting $b$ odd.
+\end{proof}
+
+Lemma~\ref{lem:struct} and the preceding propositions therefore give
+$h_t=h_w=e_0$.
+
+\subsection{Equal half-orders and Fermat numbers}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(d)]
+We have $h_t=h_w=e_0$. If $e_0=2^jm$ with $m>1$ odd, then
+$s^{2^j}+1\mid2N_0$, but neither $t$ nor $w$ divides $s^{2^j}+1$.
+Thus $s^{2^j}+1\mid2$, impossible. Hence $e_0=2^j$ and
+$\ord_t(s)=\ord_w(s)=2^{j+1}$, so $t\equiv w\equiv1\pmod{2^{j+1}}$.
+
+Write $e_2=2^vo$ with $o$ odd. Modulo $tw$, $s^{2^j}\equiv-1$ and
+$2s^{e_2}\equiv1$. If $v>j$, these give $2\equiv1\pmod{tw}$; if $v=j$,
+they give $tw\mid3$. Hence $v<j$. Put $k=j-v\ge1$. Raising the second
+congruence to the power $2^k$ gives
+\[
+  1\equiv2^{2^k}s^{2^jo}\equiv-2^{2^k}\pmod{tw}.
+\]
+Thus $tw\mid2^{2^k}+1$. Since the Fermat numbers with $1\le k\le4$ are
+prime, $k\ge5$.
+
+Finally $N_2\equiv1\pmod{2^{j+1}}$, so $s^{e_2}\equiv1\pmod{2^j}$.
+Since $o$ is odd, $2^j\mid s^{2^v}-1$. For $v=0$, this gives
+$s\equiv1\pmod{2^k}$. For $v\ge1$, the standard $2$-adic factorization gives
+\[
+  v_2(s^{2^v}-1)=v_2(s^2-1)+v-1\ge j,
+\]
+so $v_2(s^2-1)\ge k+1$. Exactly one of $s-1,s+1$ has valuation $1$,
+and therefore $s\equiv\pm1\pmod{2^k}$. In particular
+$s\equiv\pm1\pmod{32}$.
+\end{proof}
+
+For example, for $\{3, 5, 7\}$ we have $\mathrm{P}^-_5$ with
+$5^3 + 1 = 2 \cdot 3^2 \cdot 7$. Here $h_3 = 1$ and $h_7 = 3$, so a solution of
+$\mathrm{H}^-_5$ would put us in Step 4 with $e_0 = 3$, and the proof of
+Proposition~\ref{prop:famA} would need $7 \mid 2^3 + 1$.
+
+\section{Towards (H1) and (H2)}\label{sec:H12}
+
+\begin{proposition}\label{prop:H12}
+Suppose that $\mathrm{H}^+_s$ (or $\mathrm{H}^-_s$) has two solutions
+$N_i = t^{f_i} w^{g_i} = 2s^{e_i} \pm 1$, $i = 1, 2$, with $e_1 < e_2$. Let
+$\delta = e_2 - e_1$ and $D = f_1 g_2 - f_2 g_1$. Then
+\begin{enumerate}
+  \item[(a)] $\gcd(N_1, N_2)$ divides $s^\delta - 1$; in particular
+  $\lcm(\ord_t(s), \ord_w(s))$ divides $\delta$;
+  \item[(b)] $D \ne 0$, and $\ord_{s^{e_1}}(t)$ and $\ord_{s^{e_1}}(w)$ divide
+  $D$ (for $\mathrm{H}^+_s$) or $2D$ (for $\mathrm{H}^-_s$);
+  \item[(c)] $\gcd(N_1, N_2)$ divides $2^\delta - (-1)^\delta$ (for
+  $\mathrm{H}^+_s$) or $2^\delta - 1$ (for $\mathrm{H}^-_s$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The identity $s^\delta N_1-N_2=\pm(s^\delta-1)$ proves the assertion.
+
+(b) If $D=0$, proportionality gives $N_i=\rho^{h_i}$ for a common base
+$\rho$ whose exponent vector is primitive. Lemma~\ref{lem:H} gives
+$h_1=h_2=1$ for $\mathrm{H}^+_s$, or
+$h_1=h_2=\tfrac12\ord_s(\rho)$ for $\mathrm{H}^-_s$, contradicting
+$N_1\ne N_2$. Modulo $s^{e_1}$,
+\[
+  t^D=N_1^{g_2}N_2^{-g_1}\equiv(\pm1)^{g_2-g_1}\pmod{s^{e_1}},
+\]
+and similarly for $w$.
+
+(c) Put $N_i=2s^{e_i}+\sigma$ and $G=\gcd(N_1,N_2)$. Since
+$2s^{e_i}\equiv-\sigma\pmod G$, raising the two congruences to $e_2$
+and $e_1$, respectively, and dividing gives
+$2^\delta\equiv(-\sigma)^\delta\pmod G$.
+\end{proof}
+
+Part (c) uses the same elimination as Proposition~\ref{prop:H3}(a) and
+does not depend on the prime factors of $N_i$. When two solutions differ
+only in the parity of $e$, their common squarefree part $d$ divides
+$\gcd(N_1,N_2)$. Thus $\delta$ is odd and $d\mid2^\delta+1$ for
+$\mathrm{H}^+_s$, or $d\mid2^\delta-1$ for $\mathrm{H}^-_s$. In particular,
+$e_1=1$ and $e_2=2$ give $d\mid3$ or $d=1$, respectively.
+
+\begin{remark}\label{rem:gap}
+Let $\kappa=v_s(t^{\ord_s(t)}-1)$. LTE gives
+$\ord_{s^{e_1}}(t)=\ord_s(t)s^{\max(0,e_1-\kappa)}$. By part (b),
+$s^{\max(0,e_1-\kappa)}\mid D$, while
+$|D|\le\log N_1\log N_2/(\log t\log w)$. For $\kappa=1$ this forces
+$\log N_2$, and hence $e_2$, to be exponentially large in $e_1$. The estimate is
+not uniform when $\kappa\ge e_1$.
+\end{remark}
+
+\section{The abc conjecture}\label{sec:abc}
+
+For an $abc$ triple $(a,b,c)$, its quality is
+$\log c/\log\operatorname{rad}(abc)$. The bound~\eqref{eq:abc2} asserts
+that every such quality is less than $2$. For comparison, the triple
+$2+3^{10}\cdot109=23^5$ has quality about $1.63$, and the solution
+$n=4374$ of~\eqref{eq:main} gives $1+2\cdot3^7=5^4\cdot7$, of quality
+about $1.57$.
+
+\begin{proposition}\label{prop:abcH12}
+Assume~\eqref{eq:abc2}. Then (H1) and (H2) hold for all distinct odd primes
+$s, t, w$.
+\end{proposition}
+
+\begin{proof}
+Suppose $N_i=2s^{e_i}+\sigma$ are two solutions with fixed $\sigma=\pm1$
+and $e_1<e_2$. Put $\delta=e_2-e_1$ and $X=tw\ge15$. By
+Proposition~\ref{prop:H12}(c) and $X\mid N_1$,
+\begin{enumerate}
+  \item[(a)] $X\mid2^\delta-(-\sigma)^\delta$, so $X\le2^\delta+1$;
+  \item[(b)] $X\le2s^{e_1}+1$;
+  \item[(c)] $s^{e_1+\delta}<2s^2X^2$, by applying~\eqref{eq:abc2} to
+  $(1,2s^{e_2},N_2)$ or $(N_2,1,2s^{e_2})$ according to the sign of
+  $\sigma$.
+\end{enumerate}
+In (c) the radical is at most $2sX$. By (a), $\delta\ge4$.
+
+\emph{Case $e_1=1$.} By (b), $15\le X\le2s+1$, so $s\ge7$, and (c)
+gives $s^{\delta - 1} < 2X^2 \le 2(2^\delta + 1)^2$. If $s \ge 11$, this is
+false for $\delta = 4$ ($11^3 > 2 \cdot 17^2$), and when $\delta$ increases by
+one the left side is multiplied by $s$ and the right side by less than $4$. If
+$s = 7$, then $X \le 15$, so $X = 15$, and (c) gives $7^\delta < 2 \cdot 7 \cdot
+225$, so $\delta = 4$ and $e_2 = 5$. For $\sigma = 1$ we get
+$N_2 = 2 \cdot 7^5 + 1 = 3^4 \cdot 5 \cdot 83$, and for $\sigma = -1$ we get
+$N_1 = 13$, which is not divisible by $15$. Both are impossible.
+
+\emph{Case $e_1 \ge 2$.} Now (c) gives $s^\delta < 2X^2 \le 2(2^\delta + 1)^2$.
+For $s \ge 5$ this is false for $\delta = 4$ ($625 > 578$), and as before for all
+larger $\delta$. Let $s = 3$. Multiplying (a) and (b) gives
+$X^2 \le (2^\delta + 1)(2 \cdot 3^{e_1} + 1) \le (2^\delta + 1)3^{e_1 + 1}$.
+\begin{itemize}
+  \item If $\delta \ge 10$, then (c) gives
+  $3^{e_1 + \delta} < 18X^2 \le 3^{e_1} \cdot 54(2^\delta + 1)$, but
+  $54(2^\delta + 1) \le 3^\delta$ for $\delta \ge 10$. So $\delta \le 9$.
+  \item If $e_1 \ge 5$, then (a) and (c) give
+  $3^5 \cdot 3^\delta < 18(2^\delta + 1)^2$, which is false for
+  $4 \le \delta \le 9$. So $e_1 \le 4$.
+  \item For $2 \le e_1 \le 4$, $4 \le \delta \le 9$ and all choices of signs,
+  $X$ divides $g = \gcd(2 \cdot 3^{e_1} \pm 1, 2^\delta \pm 1)$. The only cases
+  with $g \ge 15$ are $g = 17$ (for $e_1 = 2$ and $\delta \in \{4, 8\}$) and
+  $g = 19$ (for $e_1 = 2$ and $\delta = 9$). In each case $g$ is a prime, so it
+  is not divisible by $X$.
+\end{itemize}
+So there is no second solution.
+\end{proof}
+
+For example, $\mathrm{H}^+_3$ with $\{t, w\} = \{5, 7\}$ has the solution
+$5^4 \cdot 7 = 2 \cdot 3^7 + 1$. A second solution would need
+$s^\delta \equiv 1 \pmod{35}$ and $2^\delta \equiv \pm 1 \pmod{35}$, so
+$12 \mid \delta$ and $e_2 \ge 19$. The corresponding triple
+$(1, 2 \cdot 3^{e_2}, N_2)$ would have radical at most $210$ and quality more
+than $4$.
+
+\begin{proposition}\label{prop:abcE}
+Assume that $c < \operatorname{rad}(abc)^4$ for all coprime positive integers
+$a, b$ with $a + b = c$. Then the situation of Theorem~\ref{thm:D}(d) does not
+occur. In particular~\eqref{eq:abc2} implies (H3).
+\end{proposition}
+
+\begin{proof}
+Put $n=e_0=2^{k+v}\ge32$. By Theorem~\ref{thm:D}(d), $s\ge31$ and
+$tw\le2^n+1$. Apply the assumed inequality to $(1,s^n,s^n+1)$, whose
+radical is at most $2stw$, to obtain
+\[
+  s^n<(2s(2^n+1))^4.
+\]
+Using $2^n+1<2^{n+0.01}$ yields $(n-4)\log_2s<4(n+1.01)$, contrary to
+$\log_2s>4.95$ and $4.95(n-4)\ge4(n+1.01)$ for $n\ge32$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+Proposition~\ref{prop:abcH12} establishes (H1) and (H2), and
+Theorem~\ref{thm:D}(d) together with Proposition~\ref{prop:abcE} gives
+(H3). Apply Theorem~\ref{thm:B}.
+\end{proof}
+
+\begin{remark}
+The proof uses~\eqref{eq:abc2} only for the two families of triples in
+Proposition~\ref{prop:abcH12} and for the triples $(1, s^n, s^n + 1)$ with
+$n = 2^j \ge 32$ in Proposition~\ref{prop:abcE}. For the latter, any exponent
+up to $4$ would do. A search over the equations $\mathrm{P}^-_s$,
+$\mathrm{H}^\pm_s$ with two prime factors found no triple of these shapes with
+quality larger than that of $1 + 2 \cdot 3^7 = 5^4 \cdot 7$.
+\end{remark}
+
+\section{Remaining difficulties}\label{sec:hard}
+
+For two odd primes, the equations $r^e=2s^f\pm1$ are controlled by
+multiplicative orders~\cite{Tu}. For instance, equation (D) in~\cite{Tu}
+forces $a=\tfrac12\ord_q(p)$. Lemma~\ref{lem:P} extends this approach to
+$\mathrm{P}^\pm_s$.
+
+For $\mathrm{H}^\pm_s$, the congruence $t^fw^g\equiv\pm1\pmod{s^e}$
+restricts the exponent vector to a coset of a lattice (a lattice itself
+when the sign is positive), but does not determine it. This is the
+limitation of the order conditions in Proposition~\ref{prop:H12}(b).
+Theorem~\ref{thm:C} excludes repeated parity patterns, but different
+patterns correspond to different Pell equations.
+
+The equations $\mathrm{H}^\pm_s$ are $S$-unit equations for
+$S=\{2,s,t,w\}$. Lower bounds for linear forms in logarithms~\cite{Mat},
+combined with lattice reduction, yield effective methods for fixed
+$(s,t,w)$, not uniform uniqueness in the primes. Uniform bounds such as
+those of Evertse~\cite{Ev} and Beukers and Schlickewei~\cite{BS} are much
+larger than one. The Pillai-type results in~\cite{Be,SS} concern powers
+of fixed bases, whereas $t^fw^g$ has two independently varying exponents.
+
+\subsection*{What remains}
+After Theorem~\ref{thm:D}, an unconditional proof needs two more statements.
+\emph{Different square classes.} For (H1) and (H2), the remaining problem
+is to exclude distinct square classes and, for $\mathrm{H}^+_s$, the
+same-class exceptions in Proposition~\ref{prop:Hpclass} and
+Remark~\ref{rem:D3}. For (H1), this is only necessary when $\leg{t}{s}=\leg{w}{s}=1$; for
+(H2), Theorem~\ref{thm:D}(c) already covers the stated congruence classes.
+The norm argument of Proposition~\ref{prop:flip}
+compares elements in a common quadratic field; it does not apply across
+classes. Nor do the order conditions in Proposition~\ref{prop:H12} alone
+exclude sufficiently divisible gaps $\delta$.
+
+\emph{The Fermat case.} For (H3), it remains to exclude
+Theorem~\ref{thm:D}(d): two prime factors $t,w$ of $F_k=2^{2^k}+1$,
+$k\ge5$, and $s\equiv\pm1\pmod{2^k}$. Here $s^{e_0}+1=2t^aw^b$ is a
+value of $\Phi_{2^{k+v+1}}$ with only two odd prime factors.
+For fixed $t,w$, one possible approach is to use $2$-adic logarithms in
+$\mathbb Z[i]$ on the factorization
+$s^{e_0/2}+i=(1+i)\cdot\text{unit}\cdot\pi^a\rho^b$, where
+$t=\pi\bar\pi$ and $w=\rho\bar\rho$ (choosing the conjugates appropriately).
+The two resulting $2$-adic linear relations depend on the interaction of
+$\log_2\pi$ and $\log_2\rho$; we have no uniform bound for the relevant
+Wieferich-type coincidences.
+
+\section{Computations}\label{sec:comp}
+
+A search over $n\le2\cdot10^7$ found four triples of odd primes with at
+least two solutions of~\eqref{eq:main}: $\{3,5,7\}$ ($n=14,125,4374$),
+$\{3,7,11\}$, $\{3,17,193\}$ and $\{3,31,47\}$. None had more than
+three.
+
+For (H1) and (H2), we found $7565$ solutions of $\mathrm{H}^\pm_s$ with
+$s<20000$, $2s^e<10^{35}$ and exactly two distinct prime factors in
+$2s^e\pm1$, at least one below $10^5$. No two solutions had the same
+$s$, sign and support $\{t,w\}$. All satisfied Lemma~\ref{lem:H}.
+
+For (H3), we found $42113$ solutions of $\mathrm{P}^-_s$ with $s<10^6$,
+$s^e<10^{40}$ and exactly two distinct prime factors in $(s^e+1)/2$, at
+least one below $2000$. None admitted a corresponding solution of
+$\mathrm{H}^-_s$ with $e_2\le20000$.
+
+No repeated parity pattern for a fixed set of odd primes was found among
+$n\le2\cdot10^7$ or among consecutive $47$-smooth integers below $10^{13}$
+giving odd triangular numbers, in agreement with
+Theorem~\ref{thm:C}. The factorizations for (H1)--(H3) used trial division
+up to the stated bounds followed by a primality test of the cofactor.
+Cases with both prime factors above those bounds were not included.
+
+\section*{Acknowledgements}
+
+The author thanks Ákos Pintér for his comments on~\cite{Tu}, which led to
+Proposition~\ref{prop:H3}(a). Claude (Anthropic) was used to assist with
+literature searches and numerical computations. GPT (OpenAI) and Claude
+were used for translation and language editing. The author checked all
+arguments and computations and takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bak}
+A.~Baker,
+\emph{Experiments on the $abc$-conjecture},
+Publ. Math. Debrecen 65 (2004), 253--260.
+
+\bibitem{BL}
+M.~A.~Bennett and A.~Levin,
+\emph{The Nagell--Ljunggren equation via Runge's method},
+Monatsh. Math. 177 (2015), 15--31.
+
+\bibitem{Be}
+M.~A.~Bennett,
+\emph{On some exponential equations of S.~S.~Pillai},
+Canad. J. Math. 53 (2001), 897--922.
+
+\bibitem{BS}
+F.~Beukers and H.~P.~Schlickewei,
+\emph{The equation $x + y = 1$ in finitely generated groups},
+Acta Arith. 78 (1996), 189--199.
+
+\bibitem{BuS}
+Y.~Bugeaud and T.~N.~Shorey,
+\emph{On the number of solutions of the generalized Ramanujan--Nagell
+equation},
+J. Reine Angew. Math. 539 (2001), 55--74.
+
+\bibitem{Car}
+R.~D.~Carmichael,
+\emph{On the numerical factors of the arithmetic forms
+$\alpha^n \pm \beta^n$},
+Ann. of Math. (2) 15 (1913/14), 30--70.
+
+\bibitem{Ev}
+J.-H.~Evertse,
+\emph{On equations in $S$-units and the Thue--Mahler equation},
+Invent. Math. 75 (1984), 561--584.
+
+\bibitem{GT}
+A.~Granville and T.~J.~Tucker,
+\emph{It's as easy as $abc$},
+Notices Amer. Math. Soc. 49 (2002), 1224--1231.
+
+\bibitem{LSh}
+S.~Laishram and T.~N.~Shorey,
+\emph{Baker's explicit $abc$-conjecture and applications},
+Acta Arith. 155 (2012), 419--429.
+
+\bibitem{LS}
+M.~Le and G.~Soydan,
+\emph{A brief survey on the generalized Lebesgue--Ramanujan--Nagell
+equation},
+preprint, arXiv:2001.09617.
+
+\bibitem{Leh}
+D.~H.~Lehmer,
+\emph{On a problem of Størmer},
+Illinois J. Math. 8 (1964), 57--79.
+
+\bibitem{Lj}
+W.~Ljunggren,
+\emph{Zur Theorie der Gleichung $x^2 + 1 = Dy^4$},
+Avh. Norske Vid. Akad. Oslo I, 1942, no.~5.
+
+\bibitem{Manea}
+M.~Manea,
+\emph{Some $a^n \pm b^n$ problems in number theory},
+Math. Mag. 79 (2006), no.~2, 140--145.
+
+\bibitem{Mat}
+E.~M.~Matveev,
+\emph{An explicit lower bound for a homogeneous rational linear form in the
+logarithms of algebraic numbers. II},
+Izv. Math. 64 (2000), 1217--1269.
+
+\bibitem{SS}
+R.~Scott and R.~Styer,
+\emph{The generalized Pillai equation $\pm ra^x \pm sb^y = c$},
+J. Number Theory 131 (2011), 1037--1047.
+
+\bibitem{St}
+C.~Størmer,
+\emph{Solution complète en nombres entiers de l'équation
+$m \arctan\frac1x + n \arctan\frac1y = k\frac\pi4$},
+Bull. Soc. Math. France 27 (1899), 160--170.
+
+\bibitem{ST}
+R.~Steiner and N.~Tzanakis,
+\emph{Simplifying the solution of Ljunggren's equation $X^2 + 1 = 2Y^4$},
+J. Number Theory 37 (1991), 123--132.
+
+\bibitem{Tu}
+M.~Turan,
+\emph{Tian's conjecture for two primes: the equation
+$\binom{n+1}{2} = p_1^{\alpha_1} p_2^{\alpha_2}$ has at most two solutions},
+preprint, Zenodo, doi:10.5281/zenodo.24906804.
+
+\bibitem{Tu3}
+T.~Newton and M.~Turan,
+\emph{Prime supports of triangular numbers: Tian's conjecture for three primes
+including $2$},
+in preparation.
+
+\bibitem{Yab}
+M.~Yabuta,
+\emph{A simple proof of Carmichael's theorem on primitive divisors},
+Fibonacci Quart. 39 (2001), 439--443.
+
+\bibitem{YLT}
+P.~Yuan, J.~Luo and A.~Togbé,
+\emph{On the Størmer theorem and its applications},
+preprint, arXiv:2210.12576.
+
+\bibitem{ZPFT}
+Z.~Zeng, Á.~Pintér, X.~Fu and J.~P.~Tian,
+\emph{Tian's conjecture on the prime factorization of the binomial coefficient
+$\binom{n+1}{2}$},
+Mathematics 14 (2026), no.~1, art.~127.
+
+\end{thebibliography}
+
+\end{document}
